@@ -11,7 +11,9 @@ A clean, modern note-taking application built with React that helps you capture 
 - **Sorting Options**: View notes by newest or oldest first
 - **Delete Protection**: Two-click confirmation prevents accidental deletions
 - **Persistent Storage**: All notes automatically save to localStorage
-- **Fully Responsive**: Works seamlessly on desktop, tablet, and mobile devices.
+- **Fully Responsive**: Works seamlessly on desktop, tablet, and mobile devices
+
+## Running the Project Locally
 
 ### Prerequisites
 - Node.js (v14 or higher)
@@ -43,6 +45,9 @@ A clean, modern note-taking application built with React that helps you capture 
 ```bash
 npm run build
 ```
+
+
+## Design & Technical Decisions
 
 ### Architecture Choices
 
@@ -91,6 +96,50 @@ npm run build
 - Clean toggle button with sun/moon icons
 - Carefully chosen colors for readability in both modes
 
+## Trade-offs & Known Limitations
+
+### Trade-offs
+
+1. **No Backend**
+   - **Pro**: Zero setup, no server costs, instant deployment
+   - **Con**: Notes are device-specific, can't sync across devices
+   - **Decision**: Acceptable for a minimal notes app focused on quick capture
+
+2. **localStorage Limits**
+   - **Pro**: Simple, fast, and synchronous API
+   - **Con**: ~5-10MB storage limit (varies by browser)
+   - **Decision**: Sufficient for text notes; most users won't hit this limit
+
+3. **No Rich Text Editor**
+   - **Pro**: Lightweight, fast, and distraction-free
+   - **Con**: Can't format text or add images
+   - **Decision**: Keeps the app "minimal" as intended
+
+4. **Client-Side Only Search**
+   - **Pro**: Instant results, no network latency
+   - **Con**: Can't use advanced search features like fuzzy matching easily
+   - **Decision**: Simple includes() search is fast enough for typical use
+
+### Known Limitations
+
+- **No Export/Import**: Users can't easily backup or transfer notes to another device
+  - *Future Enhancement*: Add JSON export/import functionality
+
+- **No Note Versions**: Can't undo changes once saved
+  - *Future Enhancement*: Implement version history with timestamps
+
+- **Browser-Specific**: Notes don't sync between browsers on the same device
+  - *Mitigation*: This is inherent to localStorage design
+
+- **No Markdown Support**: Plain text only
+  - *Future Enhancement*: Could add markdown preview toggle
+
+- **Limited Accessibility**: While functional, could improve keyboard navigation
+  - *Future Enhancement*: Add better focus management and ARIA labels
+
+- **No Collaboration**: Single-user experience only
+  - *Note*: Would require backend for multi-user features
+
 ## Tech Stack
 
 - **Framework**: React 18 with Hooks
@@ -105,4 +154,7 @@ npm run build
 The app adapts seamlessly to different screen sizes:
 - **Mobile**: Single column layout, collapsible search
 - **Tablet**: Two column grid
-- **Desktop**: Three column grid with full features.
+- **Desktop**: Three column grid with full features
+
+
+**Note**: This is a portfolio project showcasing frontend development skills. The focus is on code quality, UX design, and technical decision-making rather than feature completeness.
